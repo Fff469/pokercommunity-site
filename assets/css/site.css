@@ -1,0 +1,19 @@
+/* Our own styles (was inline <style> in Tilda blocks). Edit freely. */
+
+/* Top navigation button ("Турниры" / "О нас") */
+.nav .t-btnflex.t-btnflex_type_button {
+  color: #000000;
+  background-color: #ffffff;
+  border-style: solid !important;
+  border-color: #000000 !important;
+  --border-width: 3px;
+  box-shadow: none !important;
+  transition-duration: 0.2s;
+  transition-property: background-color, color, border-color, box-shadow, opacity, transform, gap;
+  transition-timing-function: ease-in-out;
+}
+
+/* Dark background used by the nav and hero image blocks */
+.bg-dark {
+  background-color: #22242a;
+}

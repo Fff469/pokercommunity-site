@@ -1,0 +1,87 @@
+/* TildaSans font — local copy of the original Tilda font CSS. */
+
+@font-face {
+  font-family: 'TildaSans';
+  font-style: normal;
+  font-weight: 250 1000;
+  font-display: swap;
+  src: url('../fonts/TildaSans-VF.woff2') format('woff2-variations'),
+       url('../fonts/TildaSans-VF.woff') format('woff-variations');
+}
+
+@font-face {
+  font-family: 'TildaSans';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('../fonts/TildaSans-VF.woff2') format('woff2-variations'),
+       url('../fonts/TildaSans-VF.woff') format('woff-variations'),
+       url('../fonts/TildaSans-Light.woff2') format('woff2'),
+       url('../fonts/TildaSans-Light.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'TildaSans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/TildaSans-VF.woff2') format('woff2-variations'),
+       url('../fonts/TildaSans-VF.woff') format('woff-variations'),
+       url('../fonts/TildaSans-Regular.woff2') format('woff2'),
+       url('../fonts/TildaSans-Regular.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'TildaSans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/TildaSans-VF.woff2') format('woff2-variations'),
+       url('../fonts/TildaSans-VF.woff') format('woff-variations'),
+       url('../fonts/TildaSans-Medium.woff2') format('woff2'),
+       url('../fonts/TildaSans-Medium.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'TildaSans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/TildaSans-VF.woff2') format('woff2-variations'),
+       url('../fonts/TildaSans-VF.woff') format('woff-variations'),
+       url('../fonts/TildaSans-Semibold.woff2') format('woff2'),
+       url('../fonts/TildaSans-Semibold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'TildaSans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/TildaSans-VF.woff2') format('woff2-variations'),
+       url('../fonts/TildaSans-VF.woff') format('woff-variations'),
+       url('../fonts/TildaSans-Bold.woff2') format('woff2'),
+       url('../fonts/TildaSans-Bold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'TildaSans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('../fonts/TildaSans-VF.woff2') format('woff2-variations'),
+       url('../fonts/TildaSans-VF.woff') format('woff-variations'),
+       url('../fonts/TildaSans-Extrabold.woff2') format('woff2'),
+       url('../fonts/TildaSans-Extrabold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'TildaSans';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('../fonts/TildaSans-VF.woff2') format('woff2-variations'),
+       url('../fonts/TildaSans-VF.woff') format('woff-variations'),
+       url('../fonts/TildaSans-Black.woff2') format('woff2'),
+       url('../fonts/TildaSans-Black.woff') format('woff');
+}
