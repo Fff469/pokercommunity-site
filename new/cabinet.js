@@ -112,7 +112,7 @@
       '<b>Вход через Telegram</b>' +
       (ready
         ? '<div id="tg-widget"></div>'
-        : '<span class="tg-placeholder">✈️ Войти через Telegram</span>' +
+        : '<span class="tg-placeholder">Войти через Telegram</span>' +
           '<p class="note">Кнопка Telegram Login Widget появится здесь, когда в <code>cabinet.js</code> вместо <code>TODO_KEY_TELEGRAM_BOT_USERNAME</code> будет указано имя бота. Инструкция — в cabinet.md.</p>') +
       '</div>';
   }
@@ -188,11 +188,11 @@
 
   function regsList(regs) {
     if (!regs.length) {
-      return '<div class="cab-empty">Записей пока нет. Нажми «Записаться» у любого турнира или занятия в календаре — запись появится здесь.<br><br><a class="btn btn--outline btn--sm" href="#tournaments" data-close-cabinet>К календарю</a></div>';
+      return '<div class="cab-empty">Записей пока нет. Нажми «Записаться» у любого турнира или занятия в разделе «Турниры» — запись появится здесь.<br><br><a class="btn btn--outline btn--sm" href="#tournaments" data-goto-calendar>К турнирам</a></div>';
     }
     return '<ul class="reg-list">' + regs.map(function (r) {
       return '<li class="reg-item">' +
-        '<span class="reg-item__icon" aria-hidden="true">' + (r.city === "school" ? "🎓" : "♠️") + '</span>' +
+        '<span class="reg-item__icon" aria-hidden="true">' + (r.city === "school" ? "<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M2 9l10-5 10 5-10 5z'/><path d='M6 11v5c3 2 9 2 12 0v-5'/></svg>" : "♠") + '</span>' +
         '<div><b>' + esc(r.title) + '</b><small>' + esc(r.cityLabel || "") + ' · записан ' + esc(fmtDate(r.registeredAt)) + ' · ждёт подтверждения менеджера</small></div>' +
         '<button class="btn btn--danger" type="button" data-cancel-reg="' + esc(r.id) + '">Отменить</button>' +
       '</li>';

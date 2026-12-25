@@ -40,14 +40,30 @@ window.PC_DATA = {
   images: {
     logo: { file: "about-hero.jpg", alt: "Логотип Poker «Наши Люди» Community", cropBottom: 0 },
     tourHero: { file: "tournaments-hero.jpg", alt: "Афиша турнира Chinese Poker «Joker» комьюнити «Наши Люди» в Минске", cropBottom: 0.2 },
-    posters: [
-      { file: "tournament-4.jpg", title: "Нокаут", game: "Холдем", date: "10 мая, суббота", start: "15:00", city: "minsk", cropBottom: 0.2 },
-      { file: "tournament-5.jpg", title: "Chinese Progressive KO", game: "Китайский покер", date: "27 апреля, воскресенье", start: "14:00", city: "minsk", cropBottom: 0.2 },
-      { file: "tournament-3.jpg", title: "Chinese Progressive PKO", game: "Китайский покер", date: "1 июня, воскресенье", start: "14:00", city: "minsk", cropBottom: 0.17 },
-      { file: "tournament-2.jpg", title: "Chinese Poker «Joker»", game: "Китайский покер", date: "28 июня, суббота", start: "14:00", city: "minsk", cropBottom: 0.2 },
-      { file: "tournament-1.jpg", title: "Нокаут", game: "Холдем", date: "29 июля, воскресенье", start: "13:00", city: "minsk", cropBottom: 0.22 }
-    ]
   },
+
+  /* ============================================================
+     АРХИВ И ИСТОРИЯ — прошедшие турниры и афиши комьюнити.
+     Всё, что здесь перечислено, показывается ТОЛЬКО в окне
+     «Архив и история» (кнопка в разделе «Турниры», в навигаторе
+     и в разделе «Комьюнити»). На прошедших событиях нет кнопки
+     «Записаться» — только пометка «Прошедший турнир · Архив».
+
+     Как добавить новую афишу (для Алины):
+     1) положите файл в assets/img/ репозитория сайта;
+     2) скопируйте одну строку ниже и впишите file, title, game,
+        date, start и cropBottom (доля низа афиши, которую нужно
+        скрыть, если там напечатаны стоимость участия или телефон).
+     Порядок в окне архива — как в этом списке.
+     ============================================================ */
+  archive: [
+    { file: "tournaments-hero.jpg", title: "Chinese Poker «Joker»", game: "Китайский покер", date: "10 февраля, вторник", start: "14:00", city: "minsk", cropBottom: 0.2 },
+    { file: "tournament-5.jpg", title: "Chinese Progressive KO", game: "Китайский покер", date: "27 апреля, воскресенье", start: "14:00", city: "minsk", cropBottom: 0.2 },
+    { file: "tournament-4.jpg", title: "Нокаут", game: "Холдем", date: "10 мая, суббота", start: "15:00", city: "minsk", cropBottom: 0.2 },
+    { file: "tournament-3.jpg", title: "Chinese Progressive PKO", game: "Китайский покер", date: "1 июня, воскресенье", start: "14:00", city: "minsk", cropBottom: 0.17 },
+    { file: "tournament-2.jpg", title: "Chinese Poker «Joker»", game: "Китайский покер", date: "28 июня, суббота", start: "14:00", city: "minsk", cropBottom: 0.2 },
+    { file: "tournament-1.jpg", title: "Нокаут", game: "Холдем", date: "29 июля, воскресенье", start: "13:00", city: "minsk", cropBottom: 0.22 }
+  ],
 
   /* Календарь. В bot_content.json расписание не опубликовано
      («Расписание на декабрь скоро опубликуем в группе и здесь»),
@@ -55,15 +71,15 @@ window.PC_DATA = {
      Когда появятся даты, добавьте поле date: "2027-01-16". */
   tournaments: [
     { id: "holdem", title: "Техасский холдем", city: "minsk", cityLabel: "Минск · 21+", game: "Холдем",
-      text: "Классика: стратегия и выдержка 💡", image: "tournament-4.jpg", cropBottom: 0.2, age: "21+" },
+      text: "Классика: стратегия и выдержка ", image: "tournament-4.jpg", cropBottom: 0.2, age: "21+" },
     { id: "omaha", title: "Омаха", city: "minsk", cityLabel: "Минск · 21+", game: "Омаха",
-      text: "Больше карт, больше тактики 🃏", image: "tournaments-hero.jpg", cropBottom: 0.2, age: "21+" },
+      text: "Больше карт, больше тактики ", image: "tournaments-hero.jpg", cropBottom: 0.2, age: "21+" },
     { id: "chinese", title: "Китайский покер", city: "minsk", cityLabel: "Минск · 21+", game: "Китайский покер",
-      text: "Раскладываешь карты на три руки 🀄️", image: "tournament-2.jpg", cropBottom: 0.2, age: "21+" },
+      text: "Раскладываешь карты на три руки ", image: "tournament-2.jpg", cropBottom: 0.2, age: "21+" },
     { id: "satellite", title: "Сателлиты", city: "minsk", cityLabel: "Минск · 21+", game: "Отборочный турнир",
-      text: "Отборочные турниры с шансом попасть на крупное событие 🌟", image: "tournament-3.jpg", cropBottom: 0.17, age: "21+" },
+      text: "Отборочные турниры с шансом попасть на крупное событие ", image: "tournament-3.jpg", cropBottom: 0.17, age: "21+" },
     { id: "evening", title: "Игровой вечер", city: "minsk", cityLabel: "Минск · 21+", game: "Игровой вечер",
-      text: "Дружеская атмосфера: можно не только поиграть, но и завести новые знакомства 🤝", image: "tournament-1.jpg", cropBottom: 0.22, age: "21+" },
+      text: "Дружеская атмосфера: можно не только поиграть, но и завести новые знакомства ", image: "tournament-1.jpg", cropBottom: 0.22, age: "21+" },
     { id: "rostov-game", title: "Живая игра за столом", city: "rostov", cityLabel: "Ростов-на-Дону", game: "Спортивный покер",
       text: "Основная площадка школы: ул. Суворова, 30/25 (во дворике), живые занятия за столом.", image: "about-hero.jpg", cropBottom: 0, age: "18+" },
     { id: "school-rostov", title: "Занятие школы в Ростове", city: "school", cityLabel: "Школа · Ростов-на-Дону", game: "Школа Never Call",
@@ -87,14 +103,14 @@ window.PC_DATA = {
       { image: "tournament-5.jpg", cropBottom: 0.2, kicker: "Афиша из архива", title: "Chinese Progressive KO", text: "Турниры по разным дисциплинам: холдем, омаха и китайский покер. Игры в клубах Минска — с 21 года.", link: { label: "Группа комьюнити", url: "https://t.me/pokercommunitys" } }
     ]},
     { id: "chinese", title: "Китайский", cover: "tournament-2.jpg", cropBottom: 0.2, slides: [
-      { image: "tournament-2.jpg", cropBottom: 0.2, kicker: "Афиша из архива", title: "Chinese Poker «Joker»", text: "Китайский покер — раскладываешь карты на три руки 🀄️", link: { label: "Записаться через бота", url: "https://t.me/Poker_nlbot" } },
-      { image: "tournament-3.jpg", cropBottom: 0.17, kicker: "Афиша из архива", title: "Chinese Progressive PKO", text: "Покерный турнир от комьюнити «Наши Люди» в Минске.", link: { label: "Записаться через бота", url: "https://t.me/Poker_nlbot" } }
+      { image: "tournament-2.jpg", cropBottom: 0.2, kicker: "Афиша из архива", title: "Chinese Poker «Joker»", text: "Китайский покер — раскладываешь карты на три руки ", link: { label: "Открыть @Poker_nlbot", url: "https://t.me/Poker_nlbot" } },
+      { image: "tournament-3.jpg", cropBottom: 0.17, kicker: "Афиша из архива", title: "Chinese Progressive PKO", text: "Покерный турнир от комьюнити «Наши Люди» в Минске.", link: { label: "Открыть @Poker_nlbot", url: "https://t.me/Poker_nlbot" } }
     ]},
     { id: "tour", title: "Тур", cover: "tournaments-hero.jpg", cropBottom: 0.2, slides: [
       { image: "tournaments-hero.jpg", cropBottom: 0.2, kicker: "Тур в Минск · 21+", title: "Два мира за одну неделю", text: "В Минске: авторская экскурсия, дегустация белорусской кухни, прогулки, фотосессия и съёмка Reels. Для любителей покера — турниры и встречи с игроками комьюнити.", link: { label: "Группа туров", url: "https://t.me/+ygcTL-8FtQRjNjEy" } }
     ]},
     { id: "rating", title: "Рейтинг", cover: "tournament-1.jpg", cropBottom: 0.22, slides: [
-      { image: "tournament-1.jpg", cropBottom: 0.22, kicker: "Рейтинг игроков", title: "Лучших отмечаем подарками", text: "Ведём рейтинг игроков и отмечаем лучших подарками и мерчем 🎁", link: { label: "Смотреть рейтинг", url: "#rating" } }
+      { image: "tournament-1.jpg", cropBottom: 0.22, kicker: "Рейтинг игроков", title: "Лучших отмечаем подарками", text: "Ведём рейтинг игроков и отмечаем лучших подарками и мерчем ", link: { label: "Смотреть рейтинг", url: "#rating" } }
     ]},
     { id: "hand", title: "Разборы", cover: "about-hero.jpg", cropBottom: 0, slides: [
       { image: "about-hero.jpg", cropBottom: 0, kicker: "Разбор раздачи", title: "Пришли раздачу", text: "Позиции, стеки, карты и действия по улицам. Можно скриншот. Передам опытным игрокам комьюнити.", link: { label: "Открыть разбор", url: "#hands" } }
@@ -123,16 +139,40 @@ window.PC_DATA = {
     { name: "Игрок 08", city: "Минск", points: 41, games: 4 }
   ],
 
+
+  /* ============================================================
+     ПАРТНЁРЫ И СЕРВИСЫ — карточки в разделе «Мерч и Бот».
+     Сейчас одна карточка-прототип: приложение партнёра для
+     покеристов («Лесенка») с нашей реферальной ссылкой
+     https://app.mes-poker.ru/invite/UWEEGF. Кнопка «Перейти в
+     приложение →» открывает её в новой вкладке. Если вместо
+     ссылки стоит TODO_PARTNER_REF_URL, кнопка покажет подсказку.
+
+     Как добавить ещё партнёра: скопируйте блок в фигурных
+     скобках ниже, вставьте после запятой и поменяйте id, name,
+     text и url.
+     ============================================================ */
+  partners: [
+    {
+      id: "partner-app-1",
+      name: "Лесенка — приложение для покеристов",
+      text: "Приложение партнёра для покеристов. Переход по нашей реферальной ссылке.",
+      url: "https://app.mes-poker.ru/invite/UWEEGF",
+      button: "Перейти в приложение →"
+    }
+    // { id: "partner-app-2", name: "…", text: "…", url: "https://…", button: "Перейти в приложение →" },
+  ],
+
   /* Кнопки меню бота POKER BRO — из main_menu и sections.*.button */
   botMenu: [
-    { key: "about", label: "🃏 О комьюнити", anchor: "#community" },
-    { key: "events", label: "📅 Турниры и игры", anchor: "#tournaments" },
-    { key: "signup", label: "✍️ Записаться на игру", anchor: "#tournaments" },
-    { key: "tour", label: "✈️ Тур в Минск", anchor: "#tour" },
-    { key: "school", label: "🎓 Школа покера", anchor: "#school" },
-    { key: "hand", label: "🔍 Разбор раздачи", anchor: "#hands" },
-    { key: "links", label: "♦️ Группа и соцсети", anchor: "#community" },
-    { key: "merch", label: "👕 Мерч", anchor: "#merch" },
-    { key: "manager", label: "💬 Менеджер", anchor: "#contacts" }
+    { key: "about", label: "О комьюнити", anchor: "#community" },
+    { key: "events", label: "Турниры и игры", anchor: "#tournaments" },
+    { key: "signup", label: "Записаться на игру", anchor: "#tournaments" },
+    { key: "tour", label: "Тур в Минск", anchor: "#tour" },
+    { key: "school", label: "Школа покера", anchor: "#school" },
+    { key: "hand", label: "Разбор раздачи", anchor: "#hands" },
+    { key: "links", label: "Группа и соцсети", anchor: "#community" },
+    { key: "merch", label: "Мерч", anchor: "#merch" },
+    { key: "manager", label: "Менеджер", anchor: "#contacts" }
   ]
 };
