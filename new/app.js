@@ -81,10 +81,10 @@
      Хэш-роутер
      ============================================================ */
   var ROUTES = ["home", "school", "tournaments", "tour", "community", "archive", "hands", "merch", "cabinet"];
-  var ALIASES = { rating: "hands", bot: "merch", contacts: "merch", navigator: "home", top: "home", main: "home", "": "home" };
+  var ALIASES = { rating: "hands", bot: "home", contacts: "merch", cash: "tournaments", navigator: "home", top: "home", main: "home", "": "home" };
   var TITLES = {
-    home: "Главная", school: "Школа Never Call", tournaments: "Турниры", tour: "Тур в Минск 21+",
-    community: "Комьюнити", archive: "Архив турниров", hands: "Разборы и рейтинг", merch: "Мерч и бот", cabinet: "Личный кабинет"
+    home: "Главная", school: "Школа Never Call", tournaments: "Турниры и кэш", tour: "Тур в Минск",
+    community: "Комьюнити", archive: "Архив турниров", hands: "Разборы и рейтинг", merch: "Мерч", cabinet: "Личный кабинет"
   };
   var current = null;
 
@@ -137,6 +137,15 @@
       document.title = (route === "home" ? "" : TITLES[route] + " — ") + "Poker Community «Наши Люди»";
     }
     if (route === "hands" && opts.alias === "rating") setHandsTab("rating");
+    // #bot открывает главную на блоке «Наши соцсети и бот»
+    if (opts.alias === "bot") {
+      var soc = $("#home-social");
+      if (soc) setTimeout(function () { soc.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" }); }, 60);
+    }
+    if (opts.alias === "cash") {
+      var cash = $("#cash");
+      if (cash) setTimeout(function () { cash.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" }); }, 60);
+    }
     current = route;
     bindFallbacks($("#view-" + viewRoute));
   }
@@ -612,6 +621,8 @@
     });
   }
   function initRating() {
+    // Рейтинг в технической разработке: таблицы на странице пока нет.
+    if (!$("#rating-table")) return;
     Api.getRating().then(function (rows) { ratingRows = rows; renderRating(); });
     $$("[data-rating-filter] .tab").forEach(function (t) {
       t.addEventListener("click", function () {
@@ -668,7 +679,7 @@
     merch: "Свой мерч: кофты, худи и футболки с фирменными принтами. Менеджер расскажет, что есть в наличии.",
     manager: "Напиши вопрос одним сообщением — бот передаст менеджеру, ответят там же."
   };
-  var botRoutes = { about: "#community", events: "#tournaments", signup: "#tournaments", tour: "#tour", school: "#school", hand: "#hands", links: "#community", merch: "#merch", manager: "#merch" };
+  var botRoutes = { about: "#community", events: "#tournaments", signup: "#tournaments", tour: "#tour", school: "#school", hand: "#hands", links: "#community", merch: "#merch", manager: "#contacts" };
   function initBot() {
     var menu = $("#bot-menu");
     menu.innerHTML = D.botMenu.map(function (b) {
@@ -682,6 +693,19 @@
       reply.hidden = false;
       reply.innerHTML = esc(botTexts[b.dataset.bot] || "") +
         '<br><a href="' + esc(botRoutes[b.dataset.bot] || "#home") + '">Показать раздел на сайте →</a> · <a href="' + esc(D.bot.url) + '" target="_blank" rel="noopener">Открыть в Telegram ↗</a>';
+    });
+  }
+
+  /* ---------- Меню «три точки» в шапке ---------- */
+  function initMoreMenu() {
+    var menu = $("#more-menu");
+    if (!menu) return;
+    document.addEventListener("click", function (e) {
+      if (!menu.open) return;
+      if (!menu.contains(e.target) || e.target.closest(".more-menu__item[href]")) menu.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.open) { menu.open = false; var sm = $("summary", menu); if (sm) sm.focus(); }
     });
   }
 
@@ -700,6 +724,7 @@
     initRating();
     initHands();
     initBot();
+    initMoreMenu();
     initRouter();
   });
 })();
