@@ -734,3 +734,32 @@ a.more-menu__item:hover { background: rgba(255, 255, 255, .05); text-decoration:
   .header__line { gap: 8px; }
   .pill-tab { padding: 8px 12px; }
 }
+
+/* Каталог клубов, галерея тура, медиа школы, мерч (30.12) */
+.clubs-card { margin-top: 16px; display: grid; gap: 8px; justify-items: start; border-left: 2px solid rgba(127, 209, 176, .45); }
+.clubs-card h2 { margin: 0; }
+.gal { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-bottom: 18px; scrollbar-width: thin; }
+.gal__item { flex: 0 0 min(86%, 620px); scroll-snap-align: start; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.gal__item img { width: 100%; height: auto; display: block; }
+.tour-gates { aspect-ratio: 3 / 2; }
+.school-media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.school-media figure { margin: 0; padding: 10px; }
+.vid video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--radius-sm); display: block; background: #000; }
+.vid figcaption { padding: 8px 4px 0; }
+.comic img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+.shop { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.shop__item { position: relative; text-align: center; display: grid; gap: 8px; justify-items: center; }
+.shop__item svg { width: 100%; max-width: 210px; height: auto; }
+.shop__item h3 { margin: 0; }
+.shop__tag { position: absolute; top: 12px; right: 12px; font-size: 12px; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px 9px; }
+.merch { grid-template-columns: 1fr; }
+button.more-menu__item { width: 100%; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+@media (max-width: 760px) {
+  .school-media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .school-media .vid { grid-column: 1 / -1; }
+  .shop { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+  .shop__item { flex: 0 0 72%; scroll-snap-align: start; }
+}
+
+.gal, .shop { scrollbar-width: none; }
+.gal::-webkit-scrollbar, .shop::-webkit-scrollbar { display: none; }

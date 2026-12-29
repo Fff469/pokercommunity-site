@@ -10,7 +10,7 @@ window.PC_DATA = {
   /* Базовый путь к фото. Сейчас — живой сайт pokercommunity.by.
      Когда Алина выложит новый сайт в Fff469/pokercommunity-site,
      можно заменить на относительный путь: "assets/img/" */
-  IMG_BASE: "https://pokercommunity.by/assets/img/",
+  IMG_BASE: "/assets/img/",
 
   bot: {
     username: "@Poker_nlbot",
@@ -92,25 +92,28 @@ window.PC_DATA = {
 
   /* Сторис в стиле Instagram: собраны из реальных афиш и текстов бота */
   stories: [
-    { id: "school", title: "Школа", cover: "about-hero.jpg", cropBottom: 0, slides: [
-      { image: "about-hero.jpg", cropBottom: 0, kicker: "Школа покера «Never Call»", title: "От старта до мастерства",
+    { id: "school", title: "Школа", cover: "nevercall-poster.jpg", cropBottom: 0, slides: [
+      { image: "nevercall-poster.jpg", cropBottom: 0, kicker: "Школа покера «Never Call»", title: "От старта до мастерства",
         text: "Подходит и новичкам, и игрокам с опытом. Ростов-на-Дону, другие города и онлайн.", link: { label: "Группа школы", url: "https://t.me/pokerschoolNC" } },
-      { image: "about-hero.jpg", cropBottom: 0, kicker: "Чему научишься", title: "Теория сразу с практикой",
+      { image: "story-table.jpg", cropBottom: 0, kicker: "Чему научишься", title: "Теория сразу с практикой",
         text: "Холдем, омаха и китайский покер · сила руки и позиция · разбор раздач по вероятностям · типичные ошибки новичков.", link: { label: "Instagram школы", url: "https://www.instagram.com/nevercall.rnd" } }
     ]},
-    { id: "minsk", title: "Минск 21+", cover: "tournament-4.jpg", cropBottom: 0.2, slides: [
+    { id: "minsk", region: "by", title: "Минск 21+", cover: "tournament-4.jpg", cropBottom: 0.2, slides: [
       { image: "tournament-4.jpg", cropBottom: 0.2, kicker: "Афиша из архива", title: "Нокаут · холдем", text: "Покерный турнир от комьюнити «Наши Люди» в Минске. Турнир идёт в рейтинг!", link: { label: "Группа комьюнити", url: "https://t.me/pokercommunitys" } },
       { image: "tournament-5.jpg", cropBottom: 0.2, kicker: "Афиша из архива", title: "Chinese Progressive KO", text: "Турниры по разным дисциплинам: холдем, омаха и китайский покер. Игры в клубах Минска — с 21 года.", link: { label: "Группа комьюнити", url: "https://t.me/pokercommunitys" } }
     ]},
-    { id: "chinese", title: "Китайский", cover: "tournament-2.jpg", cropBottom: 0.2, slides: [
+    { id: "chinese", region: "by", title: "Китайский", cover: "tournament-2.jpg", cropBottom: 0.2, slides: [
       { image: "tournament-2.jpg", cropBottom: 0.2, kicker: "Афиша из архива", title: "Chinese Poker «Joker»", text: "Китайский покер — раскладываешь карты на три руки ", link: { label: "Открыть @Poker_nlbot", url: "https://t.me/Poker_nlbot" } },
       { image: "tournament-3.jpg", cropBottom: 0.17, kicker: "Афиша из архива", title: "Chinese Progressive PKO", text: "Покерный турнир от комьюнити «Наши Люди» в Минске.", link: { label: "Открыть @Poker_nlbot", url: "https://t.me/Poker_nlbot" } }
     ]},
-    { id: "tour", title: "Тур", cover: "tournaments-hero.jpg", cropBottom: 0.2, slides: [
-      { image: "tournaments-hero.jpg", cropBottom: 0.2, kicker: "Тур в Минск · 21+", title: "Два мира за одну неделю", text: "В Минске: авторская экскурсия, дегустация белорусской кухни, прогулки, фотосессия и съёмка Reels. Для любителей покера — турниры и встречи с игроками комьюнити.", link: { label: "Группа туров", url: "https://t.me/+ygcTL-8FtQRjNjEy" } }
+    { id: "tour", title: "Тур", cover: "tour-gates.jpg", cropBottom: 0, slides: [
+      { image: "story-tour-cover.jpg", cropBottom: 0, kicker: "Тур в Минск · 21+", title: "Для тех, кто ценит комфорт", text: "Эксклюзивный проект комьюнити «Наши Люди».", link: { label: "Группа туров", url: "https://t.me/+ygcTL-8FtQRjNjEy" } },
+      { image: "story-tour-gates.jpg", cropBottom: 0, kicker: "Минск", title: "Город, с которого всё начинается", text: "Авторская экскурсия, белорусская кухня, прогулки и фотосессия.", link: { label: "Группа туров", url: "https://t.me/+ygcTL-8FtQRjNjEy" } },
+      { image: "story-tour-program.jpg", cropBottom: 0, kicker: "Программа", title: "Два мира за одну неделю", text: "Город и загородная база: баня, бассейн, костёр, настолки.", link: { label: "Группа туров", url: "https://t.me/+ygcTL-8FtQRjNjEy" } },
+      { image: "story-tour-road.jpg", cropBottom: 0, kicker: "Дорога", title: "Без загранпаспорта", text: "Россиянам достаточно внутреннего паспорта. Самолёт, поезд, автобус или авто.", link: { label: "Группа туров", url: "https://t.me/+ygcTL-8FtQRjNjEy" } }
     ]},
     { id: "rating", title: "Рейтинг", cover: "tournament-1.jpg", cropBottom: 0.22, slides: [
-      { image: "tournament-1.jpg", cropBottom: 0.22, kicker: "Рейтинг игроков", title: "Лучших отмечаем подарками", text: "Ведём рейтинг игроков и отмечаем лучших подарками и мерчем ", link: { label: "Смотреть рейтинг", url: "#rating" } }
+      { image: "tournament-1.jpg", cropBottom: 0.22, kicker: "Рейтинг игроков", title: "Рейтинг в разработке", text: "Скоро здесь будут игроки комьюнити, а лучших отметим подарками и мерчем.", link: { label: "Смотреть рейтинг", url: "#rating" } }
     ]},
     { id: "hand", title: "Разборы", cover: "about-hero.jpg", cropBottom: 0, slides: [
       { image: "about-hero.jpg", cropBottom: 0, kicker: "Разбор раздачи", title: "Пришли раздачу", text: "Позиции, стеки, карты и действия по улицам. Можно скриншот. Передам опытным игрокам комьюнити.", link: { label: "Открыть разбор", url: "#hands" } }

@@ -81,12 +81,36 @@
      Хэш-роутер
      ============================================================ */
   var ROUTES = ["home", "school", "tournaments", "tour", "community", "archive", "hands", "merch", "cabinet"];
-  var ALIASES = { rating: "hands", bot: "home", contacts: "merch", cash: "tournaments", navigator: "home", top: "home", main: "home", "": "home" };
+  var ALIASES = { rating: "hands", bot: "home", contacts: "merch", clubs: "tournaments", cash: "tournaments", navigator: "home", top: "home", main: "home", "": "home" };
   var TITLES = {
-    home: "Главная", school: "Школа Never Call", tournaments: "Турниры и кэш", tour: "Тур в Минск",
+    home: "Главная", school: "Школа Never Call", tournaments: "Турниры и клубы", tour: "Тур в Минск",
     community: "Комьюнити", archive: "Архив турниров", hands: "Разборы и рейтинг", merch: "Мерч", cabinet: "Личный кабинет"
   };
   var current = null;
+
+  /* ---------- Страна посетителя ----------
+     Турниры и клубы Минска видны только посетителям из Беларуси.
+     Страна: выбор в меню «три точки» → часовой пояс устройства → Россия.
+     Проверить вид: ?region=by или ?region=ru в адресе. */
+  var region = (function () {
+    var q = /[?&]region=(by|ru)\b/.exec(location.search);
+    try {
+      if (q) { localStorage.setItem("pc_region", q[1]); return q[1]; }
+      var saved = localStorage.getItem("pc_region");
+      if (saved === "by" || saved === "ru") return saved;
+    } catch (e) { if (q) return q[1]; }
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone === "Europe/Minsk" ? "by" : "ru"; } catch (e) { return "ru"; }
+  })();
+  function regionOk(r) { return !r || r === region; }
+  function initRegion() {
+    $$("[data-region]").forEach(function (el) { el.hidden = !regionOk(el.dataset.region); });
+    var name = $("#region-name"), btn = $("#region-toggle");
+    if (name) name.textContent = region === "by" ? "Беларусь · сменить" : "Россия · сменить";
+    if (btn) btn.addEventListener("click", function () {
+      try { localStorage.setItem("pc_region", region === "by" ? "ru" : "by"); } catch (e) {}
+      location.href = location.pathname + "#home"; location.reload();
+    });
+  }
 
   function parseHash() {
     var h = (location.hash || "").replace(/^#/, "").split(/[?&]/)[0];
@@ -106,6 +130,7 @@
 
   function showRoute(route, opts) {
     opts = opts || {};
+    if (region !== "by" && (route === "tournaments" || route === "archive")) route = "home";
     // #archive открывает «Турниры» на под-вкладке «Архив»
     var isArchive = route === "archive";
     var viewRoute = isArchive ? "tournaments" : route;
@@ -142,9 +167,9 @@
       var soc = $("#home-social");
       if (soc) setTimeout(function () { soc.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" }); }, 60);
     }
-    if (opts.alias === "cash") {
-      var cash = $("#cash");
-      if (cash) setTimeout(function () { cash.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" }); }, 60);
+    if (opts.alias === "cash" || opts.alias === "clubs") {
+      var clubs = $("#clubs");
+      if (clubs) setTimeout(function () { clubs.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" }); }, 60);
     }
     current = route;
     bindFallbacks($("#view-" + viewRoute));
@@ -712,6 +737,9 @@
   /* ---------- Старт ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     if (Api) Api.initTelegramMiniApp();
+    initRegion();
+    D.stories = D.stories.filter(function (x) { return regionOk(x.region); });
+    if (region !== "by") D.botMenu = D.botMenu.filter(function (b) { return b.key !== "events" && b.key !== "signup"; });
     bindFallbacks(document);
     initCards();
     initTournaments();

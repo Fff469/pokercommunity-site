@@ -15,7 +15,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2316181D' stroke='%23D4AF37' stroke-width='4'/%3E%3Cpath d='M32 12c6 9 16 13 16 22a8 8 0 0 1-14 5c0 5 2 8 5 11H25c3-3 5-6 5-11a8 8 0 0 1-14-5c0-9 10-13 16-22z' fill='%23D4AF37'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://pokercommunity.by">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=3012">
+  <link rel="stylesheet" href="styles.css?v=3014">
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -48,7 +48,7 @@
           <div class="more-menu__panel" role="menu" aria-label="Поддержка, настройки, язык">
             <a class="more-menu__item" role="menuitem" href="https://t.me/Poker_nlbot" target="_blank" rel="noopener"><span>Поддержка</span><small>@Poker_nlbot</small></a>
             <a class="more-menu__item" role="menuitem" href="#cabinet"><span>Личный кабинет</span><small>профиль и записи</small></a>
-            <div class="more-menu__item is-static" role="menuitem" aria-disabled="true"><span>Настройки</span><small>скоро</small></div>
+            <button class="more-menu__item" type="button" role="menuitem" id="region-toggle"><span>Страна</span><small id="region-name"></small></button>
             <div class="more-menu__item is-static" role="menuitem" aria-disabled="true"><span>Язык</span><small>Русский</small></div>
 </div>
 </details>
@@ -59,8 +59,8 @@
       <div class="container tabbar__scroll" role="tablist" id="tabbar">
       <a class="pill-tab" href="#home" data-tab="home" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Главная</a>
       <a class="pill-tab" href="#school" data-tab="school" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg> Школа</a>
-      <a class="pill-tab" href="#tournaments" data-tab="tournaments" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/><path d="M12 14v4M8 20h8"/></svg> Турниры и кэш</a>
-      <a class="pill-tab" href="#tour" data-tab="tour" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l4-4"/></svg> Тур в Минск</a>
+      <a class="pill-tab" data-region="by" href="#tournaments" data-tab="tournaments" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/><path d="M12 14v4M8 20h8"/></svg> Турниры и клубы</a>
+      <a class="pill-tab" href="#tour" data-tab="tour" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l4-4"/></svg> Тур в Минск <em class="age">21+</em></a>
       <a class="pill-tab" href="#community" data-tab="community" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg> Комьюнити</a>
       <a class="pill-tab" href="#hands" data-tab="hands" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="10" height="15" rx="2"/><path d="M9 3l9 2 3 13-6 1.5"/></svg> Разборы и рейтинг</a>
       <a class="pill-tab" href="#merch" data-tab="merch" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3c-1 2-7 2-8 0z"/></svg> Мерч</a>
@@ -78,8 +78,9 @@
           <p class="eyebrow"><span class="dot"></span> Комьюнити «Наши Люди» · Poker Community RB</p>
           <h1>Poker Community <span class="gold">«Наши Люди»</span></h1>
           <p class="lead italic">Не только про покер, а про сообщество людей, которые готовы становиться лучше</p>
-          <p class="hero__text">Мы организуем турниры по разным дисциплинам: холдем, омаха и китайский покер. Встречаемся офлайн в Минске, общаемся в группе, разбираем раздачи и вместе ездим на крупные события.</p>
-          <p class="hero__text"><i>Ведём рейтинг игроков и отмечаем лучших подарками и мерчем</i> Дружеская атмосфера: можно не только поиграть, но и завести новые знакомства</p>
+          <p class="hero__text" data-region="by">Мы организуем турниры по разным дисциплинам: холдем, омаха и китайский покер. Встречаемся офлайн в Минске, общаемся в группе, разбираем раздачи и вместе ездим на крупные события.</p>
+<p class="hero__text" data-region="ru">Учимся играть в школе, разбираем раздачи, общаемся в группе и вместе ездим в Минск.</p>
+          <p class="hero__text"><i>Готовим рейтинг игроков: лучших отметим подарками и мерчем.</i> Дружеская атмосфера: можно не только поиграть, но и завести новые знакомства</p>
           <div class="hero__cta">
             <a class="btn btn--gold" href="https://t.me/Poker_nlbot" target="_blank" rel="noopener">Открыть @Poker_nlbot</a>
             <a class="btn btn--outline" href="https://t.me/pokercommunitys" target="_blank" rel="noopener">Вступить в группу</a>
@@ -90,7 +91,7 @@
         <div class="hero__visual">
           <div class="logo-orb">
             <figure class="media media--logo" data-fallback="Логотип «Наши Люди»">
-              <img src="https://pokercommunity.by/assets/img/about-hero.jpg" alt="Логотип Poker «Наши Люди» Community" width="1080" height="1080" fetchpriority="high" decoding="async">
+              <img src="/assets/img/about-hero.jpg" alt="Логотип Poker «Наши Люди» Community" width="1080" height="1080" fetchpriority="high" decoding="async">
 </figure>
 </div>
           <div class="deal-toy">
@@ -109,8 +110,8 @@
       <div class="block-label">Направления комьюнити</div>
       <div class="dir-grid" id="directions">
         <a class="dir-card card" href="#school"><span class="dir-card__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="dir-card__main"><b>Школа Never Call</b><small>От старта до мастерства: Ростов, другие города, онлайн</small></span><span class="dir-card__go" aria-hidden="true">›</span></a>
-        <a class="dir-card card" href="#tournaments"><span class="dir-card__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/><path d="M12 14v4M8 20h8"/></svg></span><span class="dir-card__main"><b>Турниры, кэш и архив</b><small>Холдем, омаха, китайский покер · архив афиш</small></span><span class="dir-card__go" aria-hidden="true">›</span></a>
-        <a class="dir-card card" href="#tour"><span class="dir-card__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l4-4"/></svg></span><span class="dir-card__main"><b>Тур в Минск</b><small>Поездка, знакомство с комьюнити и покерная программа</small></span><span class="dir-card__go" aria-hidden="true">›</span></a>
+        <a class="dir-card card" data-region="by" href="#tournaments"><span class="dir-card__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/><path d="M12 14v4M8 20h8"/></svg></span><span class="dir-card__main"><b>Турниры, клубы и архив</b><small>Холдем, омаха, китайский покер · архив афиш</small></span><span class="dir-card__go" aria-hidden="true">›</span></a>
+        <a class="dir-card card" href="#tour"><span class="dir-card__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l4-4"/></svg></span><span class="dir-card__main"><b>Тур в Минск <em class="age">21+</em></b><small>Поездка, знакомство с комьюнити и покерная программа</small></span><span class="dir-card__go" aria-hidden="true">›</span></a>
         <a class="dir-card card" href="#community"><span class="dir-card__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="dir-card__main"><b>Комьюнити и сторис</b><small>Telegram, каналы, Instagram, новости</small></span><span class="dir-card__go" aria-hidden="true">›</span></a>
         <a class="dir-card card" href="#hands"><span class="dir-card__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="10" height="15" rx="2"/><path d="M9 3l9 2 3 13-6 1.5"/></svg></span><span class="dir-card__main"><b>Разбор раздач</b><small>Пришли свою раздачу — опытные игроки разберут её</small></span><span class="dir-card__go" aria-hidden="true">›</span></a>
         <a class="dir-card card" href="#merch"><span class="dir-card__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3c-1 2-7 2-8 0z"/></svg></span><span class="dir-card__main"><b>Мерч</b><small>Кофты, худи и футболки с фирменными принтами</small></span><span class="dir-card__go" aria-hidden="true">›</span></a>
@@ -168,12 +169,19 @@
 </article>
         <article class="card school-quote">
           <figure class="media media--logo school-quote__logo" data-fallback="Never Call">
-            <img src="https://pokercommunity.by/assets/img/about-hero.jpg" alt="Логотип Poker «Наши Люди» Community" loading="lazy" decoding="async">
+            <img src="/assets/img/about-hero.jpg" alt="Логотип Poker «Наши Люди» Community" loading="lazy" decoding="async">
 </figure>
           <p class="eyebrow">NEVERCALL</p>
           <p>В школе <b>NEVERCALL</b> помогаем начать с нуля и постепенно перейти к осознанной игре. Комбинации, стартовые руки, термины, позиция, блеф, чтение соперников — разбираем на живых занятиях и сразу закрепляем за столом.</p>
           <p class="gold italic"><b>NEVERCALL — увидимся за столом.</b></p>
 </article>
+</div>
+
+      <div class="block-label">Посмотри, как это выглядит</div>
+      <div class="school-media">
+        <figure class="card vid"><video src="/assets/video/nevercall.mp4" poster="/assets/img/nevercall-poster.jpg" controls muted playsinline preload="none"></video><figcaption class="note">Живая игра за столом школы</figcaption></figure>
+        <figure class="card comic"><img src="/assets/img/school-comic-1.jpg" alt="Комикс о школе, часть 1: знакомство" loading="lazy" decoding="async"></figure>
+        <figure class="card comic"><img src="/assets/img/school-comic-2.jpg" alt="Комикс о школе, часть 2: чему учим" loading="lazy" decoding="async"></figure>
 </div>
 
       <div class="block-label">Чему научишься</div>
@@ -209,7 +217,7 @@
 </section>
 
     <section class="view" id="view-tournaments" data-view="tournaments" role="tabpanel" aria-label="Турниры" hidden>
-      <div class="view-head"><div><p class="eyebrow">Турниры и игры</p><h1 class="view-title">Турниры и кэш</h1><p class="view-sub">Мы организуем турниры по разным дисциплинам: холдем, омаха и китайский покер. Встречаемся офлайн в Минске, общаемся в группе, разбираем раздачи и вместе ездим на крупные события.</p></div></div>
+      <div class="view-head"><div><p class="eyebrow">Турниры и игры</p><h1 class="view-title">Турниры и клубы <em class="age">21+</em></h1><p class="view-sub">Мы организуем турниры по разным дисциплинам: холдем, омаха и китайский покер. Встречаемся офлайн в Минске, общаемся в группе, разбираем раздачи и вместе ездим на крупные события.</p></div></div>
       <div class="notice">
         <span aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span>
         <p>Расписание скоро опубликуем в <a href="https://t.me/pokercommunitys" target="_blank" rel="noopener">группе</a> и здесь. Оставь заявку — менеджер напишет, когда и где ближайшая игра.</p>
@@ -229,11 +237,12 @@
 </div>
       <div class="fmt-list" id="tournament-grid" aria-live="polite"></div>
 </div>
-      <article class="card cash-card" id="cash">
-        <p class="eyebrow">Кэш</p>
-        <h2>Кэш-игры</h2>
-        <p class="section__sub">Кроме турниров в комьюнити есть кэш — игра за столом на деньги, где можно сесть и встать в любой момент. Расписание, место и условия кэш-игры здесь пока не опубликованы.</p>
-        <a class="btn btn--outline btn--sm" href="https://t.me/Poker_nlbot" target="_blank" rel="noopener">Спросить про кэш · @Poker_nlbot</a>
+      <article class="card clubs-card" id="clubs">
+        <p class="eyebrow">Минск · 21+</p>
+        <h2>Где играют в Минске</h2>
+        <p class="section__sub">Готовим каталог клубов Минска: добавим только заведения, у которых проверили лицензию. Пока поможем выбрать клуб через бота.</p>
+        <a class="btn btn--outline btn--sm" href="https://t.me/Poker_nlbot" target="_blank" rel="noopener">Подобрать клуб в Минске</a>
+        <p class="note">Игры проводят сами клубы. Комьюнити не организует игру на деньги и не принимает ставки.</p>
 </article>
       <div id="tour-archive" hidden>
         <p class="view-sub archive-sub">Афиши прошедших турниров комьюнити «Наши Люди» в Минске <em class="age">21+</em>. Нажмите на афишу, чтобы открыть её крупно.</p>
@@ -249,12 +258,11 @@
 </section>
 
     <section class="view" id="view-tour" data-view="tour" role="tabpanel" aria-label="Тур в Минск" hidden>
-      <div class="view-head"><div><p class="eyebrow">Эксклюзивный проект комьюнити «Наши Люди»</p><h1 class="view-title">Тур в Минск</h1><p class="view-sub italic">Для тех, кто ценит комфорт, вкус и живые эмоции</p></div></div>
+      <div class="view-head"><div><p class="eyebrow">Эксклюзивный проект комьюнити «Наши Люди»</p><h1 class="view-title">Тур в Минск <em class="age">21+</em></h1><p class="view-sub italic">Для тех, кто ценит комфорт, вкус и живые эмоции</p></div></div>
+      <div class="gal" aria-label="Карточки тура, листайте вбок"><a class="gal__item" href="/assets/img/tour-cover.jpg" target="_blank" rel="noopener"><img src="/assets/img/tour-cover.jpg" alt="Тур в Минск от комьюнити «Наши Люди»" loading="lazy" decoding="async" width="1280" height="720"></a><a class="gal__item" href="/assets/img/tour-program.jpg" target="_blank" rel="noopener"><img src="/assets/img/tour-program.jpg" alt="Программа: Минск и загородная база" loading="lazy" decoding="async" width="1280" height="720"></a><a class="gal__item" href="/assets/img/tour-7days.jpg" target="_blank" rel="noopener"><img src="/assets/img/tour-7days.jpg" alt="7 дней, которые вы запомните" loading="lazy" decoding="async" width="1280" height="720"></a><a class="gal__item" href="/assets/img/tour-price.jpg" target="_blank" rel="noopener"><img src="/assets/img/tour-price.jpg" alt="Что входит в тур за 77 000 ₽" loading="lazy" decoding="async" width="1280" height="720"></a><a class="gal__item" href="/assets/img/tour-road.jpg" target="_blank" rel="noopener"><img src="/assets/img/tour-road.jpg" alt="Как добраться до Минска" loading="lazy" decoding="async" width="1280" height="720"></a></div>
       <div class="tour">
         <div class="tour__visual">
-          <figure class="media media--poster" data-fallback="Тур в Минск" style="--crop: 0.2">
-            <img src="https://pokercommunity.by/assets/img/tournaments-hero.jpg" alt="Афиша турнира комьюнити «Наши Люди» в Минске" loading="lazy" decoding="async" width="1080" height="1350">
-</figure>
+          <figure class="media tour-gates" data-fallback="Минск"><img src="/assets/img/tour-gates.jpg" alt="Привокзальная площадь Минска, «Ворота города»" loading="lazy" decoding="async"></figure>
 </div>
         <div class="tour__copy">
           <article class="card">
@@ -319,7 +327,7 @@
           <span class="note" id="news-count"></span>
 </div>
 </div>
-      <a class="row row--dashed" href="#archive"><span class="row__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></svg></span><span class="row__main"><b>Архив и история</b><small>Афиши прошедших турниров комьюнити</small></span><span class="row__go">открыть →</span><span class="row__chev" aria-hidden="true">›</span></a>
+      <a class="row row--dashed" data-region="by" href="#archive"><span class="row__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></svg></span><span class="row__main"><b>Архив и история</b><small>Афиши прошедших турниров комьюнити</small></span><span class="row__go">открыть →</span><span class="row__chev" aria-hidden="true">›</span></a>
 </section>
 
 
@@ -384,16 +392,10 @@
 
     <section class="view" id="view-merch" data-view="merch" role="tabpanel" aria-label="Мерч" hidden>
       <div class="view-head"><div><p class="eyebrow">Мерч и связь</p><h1 class="view-title">Мерч</h1></div></div>
+      <div class="shop"><article class="card shop__item"><span class="shop__tag">эскиз</span><svg viewBox="0 0 200 200" role="img"><defs><clipPath id="lg1"><circle cx="100.0" cy="98.0" r="24.0"/></clipPath></defs><path d="M70 30 L35 48 L18 86 L42 98 L52 80 L52 176 L148 176 L148 80 L158 98 L182 86 L165 48 L130 30 C122 46 78 46 70 30Z" fill="#1f2127" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/><image href="/assets/img/about-hero.jpg" x="76" y="74" width="48" height="48" clip-path="url(#lg1)" preserveAspectRatio="xMidYMin slice"/></svg><h3>Футболка</h3><p class="note">Хлопок, логотип комьюнити на груди</p><a class="btn btn--outline btn--sm" href="https://t.me/Poker_nlbot" target="_blank" rel="noopener">Хочу футболку</a></article><article class="card shop__item"><span class="shop__tag">эскиз</span><svg viewBox="0 0 200 200" role="img"><defs><clipPath id="lg2"><circle cx="100.0" cy="99.0" r="23.0"/></clipPath></defs><path d="M72 36 C78 14 122 14 128 36 L160 50 L184 150 L160 156 L148 104 L148 178 L52 178 L52 104 L40 156 L16 150 L40 50Z" fill="#1f2127" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/><path d="M78 38 C86 58 114 58 122 38" fill="none" stroke="#D4AF37" stroke-width="2"/><path d="M70 140 L130 140 L138 166 L62 166Z" fill="none" stroke="#D4AF3788" stroke-width="2"/><image href="/assets/img/about-hero.jpg" x="77" y="76" width="46" height="46" clip-path="url(#lg2)" preserveAspectRatio="xMidYMin slice"/></svg><h3>Худи</h3><p class="note">Тёплое, с капюшоном и логотипом</p><a class="btn btn--outline btn--sm" href="https://t.me/Poker_nlbot" target="_blank" rel="noopener">Хочу худи</a></article><article class="card shop__item"><span class="shop__tag">эскиз</span><svg viewBox="0 0 200 200" role="img"><defs><clipPath id="lg3"><circle cx="105.0" cy="83.0" r="21.0"/></clipPath></defs><path d="M30 118 C30 62 74 42 108 46 C144 50 160 80 160 112 L190 126 C186 138 160 136 146 130 C110 120 66 122 30 118Z" fill="#1f2127" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/><image href="/assets/img/about-hero.jpg" x="84" y="62" width="42" height="42" clip-path="url(#lg3)" preserveAspectRatio="xMidYMin slice"/></svg><h3>Кепка</h3><p class="note">Логотип спереди</p><a class="btn btn--outline btn--sm" href="https://t.me/Poker_nlbot" target="_blank" rel="noopener">Хочу кепку</a></article></div>
       <div class="merch-grid">
         <div class="merch-col">
           <article class="card merch">
-            <div class="merch__art" aria-hidden="true">
-              <svg viewBox="0 0 240 220">
-                <path d="M78 30 L40 52 L22 96 L56 110 L62 92 L62 196 L178 196 L178 92 L184 110 L218 96 L200 52 L162 30 C156 50 84 50 78 30 Z" fill="#22242a" stroke="#D4AF37" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M120 86c9 13 23 19 23 32a11 11 0 0 1-19 7c0 7 3 11 7 16h-22c4-5 7-9 7-16a11 11 0 0 1-19-7c0-13 14-19 23-32z" fill="#D4AF37"/>
-                <text x="120" y="172" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="15" fill="#e6c766">NEVER CALL</text>
-</svg>
-</div>
             <div class="merch__copy">
               <p class="eyebrow">Мерч комьюнити</p>
               <h2>Свой мерч: кофты, худи и футболки</h2>
@@ -434,7 +436,7 @@
             <li>Подтверждение записи — у менеджера в <a href="https://t.me/Poker_nlbot" target="_blank" rel="noopener">@Poker_nlbot</a>.</li>
 </ol>
           <div class="rows rows--tight">
-            <a class="row" href="#tournaments"><span class="row__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/><path d="M12 14v4M8 20h8"/></svg></span><span class="row__main"><b>Турниры</b></span><span class="row__chev" aria-hidden="true">›</span></a>
+            <a class="row" data-region="by" href="#tournaments"><span class="row__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/><path d="M12 14v4M8 20h8"/></svg></span><span class="row__main"><b>Турниры</b></span><span class="row__chev" aria-hidden="true">›</span></a>
             <a class="row" href="#school"><span class="row__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="row__main"><b>Школа Never Call</b></span><span class="row__chev" aria-hidden="true">›</span></a>
 </div>
 </aside>
@@ -478,9 +480,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data.js?v=3012"></script>
-  <script src="cabinet.js?v=3012"></script>
-  <script src="api.js?v=3012"></script>
-  <script src="app.js?v=3012"></script>
+  <script src="data.js?v=3014"></script>
+  <script src="cabinet.js?v=3014"></script>
+  <script src="api.js?v=3014"></script>
+  <script src="app.js?v=3014"></script>
 </body>
 </html>
