@@ -131,6 +131,7 @@
   function showRoute(route, opts) {
     opts = opts || {};
     if (region !== "by" && (route === "tournaments" || route === "archive")) route = "home";
+    if (region === "by" && route === "tour") route = "home";
     // #archive открывает «Турниры» на под-вкладке «Архив»
     var isArchive = route === "archive";
     var viewRoute = isArchive ? "tournaments" : route;
@@ -739,6 +740,7 @@
     if (Api) Api.initTelegramMiniApp();
     initRegion();
     D.stories = D.stories.filter(function (x) { return regionOk(x.region); });
+    if (region === "by") D.botMenu = D.botMenu.filter(function (b) { return b.key !== "tour"; });
     if (region !== "by") D.botMenu = D.botMenu.filter(function (b) { return b.key !== "events" && b.key !== "signup"; });
     bindFallbacks(document);
     initCards();

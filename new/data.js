@@ -106,7 +106,7 @@ window.PC_DATA = {
       { image: "tournament-2.jpg", cropBottom: 0.2, kicker: "Афиша из архива", title: "Chinese Poker «Joker»", text: "Китайский покер — раскладываешь карты на три руки ", link: { label: "Открыть @Poker_nlbot", url: "https://t.me/Poker_nlbot" } },
       { image: "tournament-3.jpg", cropBottom: 0.17, kicker: "Афиша из архива", title: "Chinese Progressive PKO", text: "Покерный турнир от комьюнити «Наши Люди» в Минске.", link: { label: "Открыть @Poker_nlbot", url: "https://t.me/Poker_nlbot" } }
     ]},
-    { id: "tour", title: "Тур", cover: "tour-gates.jpg", cropBottom: 0, slides: [
+    { id: "tour", region: "ru", title: "Тур", cover: "tour-gates.jpg", cropBottom: 0, slides: [
       { image: "story-tour-cover.jpg", cropBottom: 0, kicker: "Тур в Минск · 21+", title: "Для тех, кто ценит комфорт", text: "Эксклюзивный проект комьюнити «Наши Люди».", link: { label: "Группа туров", url: "https://t.me/+ygcTL-8FtQRjNjEy" } },
       { image: "story-tour-gates.jpg", cropBottom: 0, kicker: "Минск", title: "Город, с которого всё начинается", text: "Авторская экскурсия, белорусская кухня, прогулки и фотосессия.", link: { label: "Группа туров", url: "https://t.me/+ygcTL-8FtQRjNjEy" } },
       { image: "story-tour-program.jpg", cropBottom: 0, kicker: "Программа", title: "Два мира за одну неделю", text: "Город и загородная база: баня, бассейн, костёр, настолки.", link: { label: "Группа туров", url: "https://t.me/+ygcTL-8FtQRjNjEy" } },
