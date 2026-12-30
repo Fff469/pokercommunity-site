@@ -81,7 +81,7 @@ window.PC_DATA = {
     { id: "evening", title: "Игровой вечер", city: "minsk", cityLabel: "Минск · 21+", game: "Игровой вечер",
       text: "Дружеская атмосфера: можно не только поиграть, но и завести новые знакомства ", image: "tournament-1.jpg", cropBottom: 0.22, age: "21+" },
     { id: "rostov-game", title: "Живая игра за столом", city: "rostov", cityLabel: "Ростов-на-Дону", game: "Спортивный покер",
-      text: "Основная площадка школы: ул. Суворова, 30/25 (во дворике), живые занятия за столом.", image: "about-hero.jpg", cropBottom: 0, age: "18+" },
+      text: "Основная площадка школы: ул. Суворова, 30/35 (во дворике), живые занятия за столом.", image: "about-hero.jpg", cropBottom: 0, age: "18+" },
     { id: "school-rostov", title: "Занятие школы в Ростове", city: "school", cityLabel: "Школа · Ростов-на-Дону", game: "Школа Never Call",
       text: "Живые занятия за столом. Школу проводят покерный клуб Just и комьюнити «Наши Люди».", image: "about-hero.jpg", cropBottom: 0, age: "" },
     { id: "school-city", title: "Занятие в моём городе", city: "school", cityLabel: "Школа · другие города", game: "Школа Never Call",
