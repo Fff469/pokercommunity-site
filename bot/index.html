@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>POKER BRO</title>
+<style>html{background:#0d0d0f}body{max-width:460px;margin:0 auto!important;padding:16px!important}</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+const A=window.Telegram&&Telegram.WebApp;
+if(A&&A.initData!==undefined&&A.platform!=='unknown'){A.ready();A.expand();try{A.setHeaderColor('#0d0d0f');A.setBackgroundColor('#0d0d0f')}catch{}
+window.TelegramWidget={chatData:null,HapticFeedback:A.HapticFeedback,request(d){A.sendData(d);return new Promise((_,no)=>setTimeout(no,4000))}}}
+</script></head><body>
+<style>
+body{margin:0;padding:12px;background:#0d0d0f;color:#f4ecd8;font:14px/1.3 system-ui}
+button{display:block;margin:0;border:0;border-radius:11px;padding:9px 4px;min-height:38px;background:#232227;color:#f4ecd8;font:600 13px system-ui;text-align:center}
+button:active{background:#38342a}
+.r{display:flex;gap:6px;flex-wrap:wrap}
+.r button{flex:1 1 0}
+.w button{flex:1 1 40%}
+button.on{background:linear-gradient(160deg,#f7dd8e,#c8912f);color:#1a1206}
+h4{margin:11px 0 6px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#d9ac4e}
+.c{display:flex;gap:12px;align-items:center;margin-top:10px;padding:11px;border-radius:15px;background:linear-gradient(135deg,#2b2519,#17161a);border:1px solid #57431f}
+.c svg{width:62px;height:62px;flex:none}
+.c b{display:block;font-size:18px;color:#f7dd8e}
+.c span{font-size:13px;color:#c9c0ad}
+.f{display:flex;gap:6px;margin-top:12px;align-items:center}
+.f button{width:40px}
+.f i{font:700 16px system-ui;min-width:22px;text-align:center}
+.f .go{flex:1;width:auto;min-height:46px;font-size:15px}
+.f .go[disabled]{background:#3a3428;color:#a3987f}
+#m{margin-top:8px;font-size:13px;text-align:center;color:#d9ac4e}
+</style>
+<div class="r" id="t"></div><div id="b"></div><div id="m"></div>
+<script>
+const W=window.TelegramWidget,$=i=>document.getElementById(i);
+let D={};try{D=JSON.parse(W.chatData)||{}}catch{}
+const G='fill="none" stroke="#e9c263" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"',
+svg=x=>'<svg viewBox="0 0 64 64">'+x+'</svg>',
+suit='<path fill="#e9c263" d="M32 19c4 6 11 9 11 15 0 6-7 7-9 3l2 8h-8l2-8c-2 4-9 3-9-3 0-6 7-9 11-15z"/>',
+I={g:svg('<circle cx="32" cy="32" r="29" fill="#e9c263"/><circle cx="32" cy="32" r="25.500" fill="none" stroke="#141316" stroke-width="7" stroke-dasharray="10 10.030"/><circle cx="32" cy="32" r="20" fill="#141316"/>'+suit),
+t:svg('<path '+G+' d="M6 54h52M12 54V26h12v28M24 54V12h16v42M40 54V32h12v22M29 20h6M29 28h6M29 36h6M17 34h2M17 42h2M45 40h2"/>'),
+s:svg('<rect x="10" y="14" width="26" height="38" rx="4" '+G+' transform="rotate(-10 23 33)"/><rect x="27" y="12" width="26" height="38" rx="4" fill="#141316" stroke="#e9c263" stroke-width="2.500"/><path fill="#e9c263" d="M40 22l7 9-7 9-7-9z"/>'),
+m:svg('<path fill="#141316" stroke="#e9c263" stroke-width="2.500" stroke-linejoin="round" d="M22 9L7 18l5 14 7-3v26h26V29l7 3 5-14-15-9c-3 6-17 6-20 0z"/><g transform="translate(10 14) scale(.7)">'+suit+'</g>')};
+const S={
+g:{n:'Игра',h:'Запись на игру',p:'Холдем, омаха, китайский покер',go:'Записаться',
+ o:[['Что интересно',['🏆 Турнир','🎲 Вечер','🤷 Не знаю']],['Когда',['Выходные','Будни','Обсудим']],['Где играть',['🇧🇾 Минск','🇷🇺 Россия','🌍 Другая']]]},
+t:{n:'Тур',h:'Тур в Минск',p:'Город, загородная база, компания своих',go:'В тур',q:1,
+ o:[['Формат',['Неделя<br>77 000 ₽','Выходные<br>33 000 ₽']]]},
+s:{n:'Школа',h:'Школа Never Call',p:'От первых правил до уверенной игры',go:'Записаться',
+ o:[['Где заниматься',['Ростов','Мой город','Онлайн']],['Опыт',['Новичок','Уже играю']]]},
+m:{n:'Мерч',h:'Мерч комьюнити',p:'Цену и наличие подскажет менеджер',go:'Узнать цену',q:1,
+ o:[['Вещь',['Футболка','Худи','Кофта']],['Размер',['S','M','L','XL','XXL']]]}};
+let k='g',st={g:[0,0,0],t:[0],s:[0,0],m:[0,2]},n={t:1,m:1},age=0,busy=0,done={},msg='';
+const btn=(x,a,on)=>'<button data-a="'+a+'"'+(on?' class="on"':'')+'>'+x+'</button>';
+function draw(){
+ const s=S[k],v=st[k],far=k=='g'&&v[2]==2,A=v[2]==1?18:21;
+ $('t').innerHTML=Object.keys(S).map(x=>btn(S[x].n,'k'+x,x==k)).join('');
+ let p=s.p;if(k=='g'&&D.e)p='Ближайшее: '+D.e.replace(/[<&]/g,'');
+ let h='<div class="c">'+I[k]+'<div><b>'+s.h+'</b><span>'+p+'</span></div></div>';
+ s.o.forEach((o,i)=>h+='<h4>'+o[0]+'</h4><div class="r">'+o[1].map((x,j)=>btn(x,'o'+i+j,v[i]==j)).join('')+'</div>');
+ if(k=='g'&&!far)h+='<h4>Возраст</h4><div class="r">'+btn((age>=A?'✓ ':'')+'Мне уже есть '+A,'a',age>=A)+'</div>';
+ let g=s.go,off=busy||done[k]||(k=='g'&&!far&&age<A);
+ if(k=='t')g+=' · '+((v[0]?33:77)*n.t)+'\u00a0000\u00a0₽';
+ if(far)g='Смотреть тур в Минск',off=0;
+ if(done[k])g='✓ Заявка принята';if(busy)g='Отправляем…';
+ h+='<div class="f">'+(s.q?btn('−','-')+'<i>'+n[k]+'</i>'+btn('+','+'):'')+'<button data-a="go" class="go on"'+(off?' disabled':'')+'>'+g+'</button></div>';
+ $('b').innerHTML=h;$('m').textContent=msg||(far?'Для гостей из других стран — поездка с комьюнити':'');
+}
+function tap(a){
+ if(busy)return;
+ const c=a[0],v=st[k];msg='';
+ if(a=='go'){
+  if(k=='g'&&v[2]==2)k='t';
+  else{
+   const z=k;busy=1;draw();
+   const end=(x,ok)=>{busy=0;if(ok)done[z]=1;msg=x;try{W.HapticFeedback.notificationOccurred(ok?'success':'error')}catch{}draw()};
+   if(!W)return end('Открой в Telegram');
+   W.request([z,...v,...(n[z]?[n[z]]:[]),...(z=='g'?[age]:[])].join(':')).then(r=>{const x=r.result||'';end(x.slice(1),x[0]=='+')},()=>end('Не отправилось. Нажми ещё раз'));
+   return}
+ }else if(c=='k')k=a[1];
+ else{done[k]=0;
+  if(c=='o'){v[+a[1]]=+a[2];if(k=='g'&&a[1]==2)age=0}
+  else if(c=='a')age=age?0:(v[2]==1?18:21);
+  else n[k]=Math.min(10,Math.max(1,n[k]+(c=='+'?1:-1)))}
+ try{W.HapticFeedback.selectionChanged()}catch{}
+ draw();
+}
+document.addEventListener('click',e=>{let x=e.target;while(x&&x.dataset&&!x.dataset.a)x=x.parentNode;if(x&&x.dataset&&!x.disabled)tap(x.dataset.a)});
+draw();
+</script>
+</body></html>
